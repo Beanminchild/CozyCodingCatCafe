@@ -35,17 +35,20 @@ class Example():
         sprite_grabber.enable()
 
         img = iso.load_image("assets/truck.png")
+        img.set_colorkey((255, 0, 255))
         spr = ImageSprite(img)
         spr.layer = 1
         scene.add_sprite(spr)
 
         img = iso.load_image("assets/aircraft.png")
+        img.set_colorkey((255, 0, 255))
         spr = ImageSprite(img)
         spr.layer = 1
         spr.set_location(Vector3D(0.5, 0, 0))
         scene.add_sprite(spr)
 
         img = iso.load_image("assets/forklift.png")
+        img.set_colorkey((255, 0, 255))
         spr = ImageSprite(img)
         spr.layer = 1
         spr.set_location(Vector3D(0.5, 0.5, 0))
@@ -54,6 +57,7 @@ class Example():
         hm = SimplexHeightmap(10, 10)
         terrain = Terrain(hm)
         scene.add_sprite(terrain)
+
 
         done = False
         clock = pygame.time.Clock()

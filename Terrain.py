@@ -25,6 +25,7 @@ class Terrain(SpriteComposite):
                 h_br = self.hm.heights[index_br]
 
                 img = load_image("assets/terrain/water_%d%d%d%d.png" % (h, h_r, h_b, h_br))
+               # img.set_colorkey((255, 0, 255)) # setting pink colorkey out manually as i cant figure out why the engine isnt doing it
 
                 if h == 0 or h_r == 0 or h_b == 0 or h_br == 0:
                     tile_type = Tile.WATER
