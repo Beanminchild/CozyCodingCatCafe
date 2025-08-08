@@ -1,7 +1,9 @@
 import iso
 from Terrain import *
 from Heightmap import *
-import pygame
+from ui import TopBar
+
+
 
 
 class Example():
@@ -12,8 +14,17 @@ class Example():
         icon = pygame.image.load("assets/icon.png")
         pygame.display.set_icon(icon)
 
+
+
+
         screen = pygame.display.set_mode((1800, 1000), pygame.RESIZABLE | pygame.DOUBLEBUF | pygame.HWSURFACE)
         self.screen = screen
+
+        # In your Example.__init__ method, after setting up self.screen:
+        self.top_bar = TopBar(1800, 40, [
+                    {'label': '+', 'action': self.zoom_in},
+                    {'label': '-', 'action': self.zoom_out}
+                ])
 
         input = iso.Input()
 
@@ -21,6 +32,7 @@ class Example():
 
         viewport = iso.Viewport(screen, scene)
         self.viewport = viewport
+
 
         scroller = iso.Scroller(viewport, input)
         scroller.enable()
@@ -67,6 +79,7 @@ class Example():
                     done = True
                 else:
                     input.handle_event(event)
+                    self.top_bar.handle_event(event)
 
             self.redraw()
             self.update()
@@ -76,9 +89,24 @@ class Example():
     def redraw(self):
         self.screen.fill((255, 255, 255))
         self.viewport.draw()
+        self.top_bar.draw(self.screen)
 
     def update(self):
         self.updater.update()
+
+    def zoom_in(self):
+        # Increase the viewport scale to zoom in
+        current_scale = self.viewport.scale
+        new_scale = current_scale * 1.2  # Increase by 20%
+        self.viewport.scale = new_scale
+        print(f"Zoomed in. New scale: {new_scale}")
+
+    def zoom_out(self):
+        # Decrease the viewport scale to zoom out
+        current_scale = self.viewport.scale
+        new_scale = max(0.1, current_scale * 0.8)  # Decrease by 20%, with a minimum scale
+        self.viewport.scale = new_scale
+        print(f"Zoomed out. New scale: {new_scale}")
 
 
 if __name__ == "__main__":

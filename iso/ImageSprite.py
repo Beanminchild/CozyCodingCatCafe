@@ -8,6 +8,7 @@ class ImageSprite(Sprite):
         self.image = image  # The image to render this sprite
 
 
+
     def draw(self, viewport, screen):
         location = self.get_location()
         position = viewport.project(location)
